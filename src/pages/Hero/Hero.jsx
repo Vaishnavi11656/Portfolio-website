@@ -2,8 +2,8 @@ import "./Hero.css";
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 
-const photo = "/Portfolio11/OldPhoto.png";
-const photoHover = "/Portfolio11/PhotoHover2.png";
+const photo = "/Portfolio-website/OldPhoto.png";
+const photoHover = "/Portfolio-website/PhotoHover2.png";
 
 export default function Hero() {
 
@@ -50,26 +50,26 @@ export default function Hero() {
             {/* BACKGROUND TEXT */}
 
             <div className="hero-bg-wrapper">
-                <motion.div 
+                <motion.div
                     className="hero-bg-text left"
                     initial={{ opacity: 0, x: -100 }}
-                    animate={{ 
-                        opacity: 0.18, 
+                    animate={{
+                        opacity: 0.18,
                         x: parallaxPos.x * -1, // Parallax movement
-                        y: parallaxPos.y * -1 
+                        y: parallaxPos.y * -1
                     }}
                     transition={{ type: "spring", stiffness: 50, damping: 20 }}
                 >
                     Hi! I'm
                 </motion.div>
 
-                <motion.div 
+                <motion.div
                     className="hero-bg-text right"
                     initial={{ opacity: 0, x: 100 }}
-                    animate={{ 
-                        opacity: 0.18, 
+                    animate={{
+                        opacity: 0.18,
                         x: parallaxPos.x * -1, // Parallax movement
-                        y: parallaxPos.y * -1 
+                        y: parallaxPos.y * -1
                     }}
                     transition={{ type: "spring", stiffness: 50, damping: 20 }}
                 >
