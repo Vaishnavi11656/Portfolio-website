@@ -1,7 +1,7 @@
 {
   "name": "my-react-app",
   "private": true,
-  "homepage": "https://vaishnavi11656.github.io/Portfolio-website",
+  "homepage": "https://portfolio-website-beta-ten-22.vercel.app",
   "version": "0.0.0",
   "type": "module",
   "scripts": {

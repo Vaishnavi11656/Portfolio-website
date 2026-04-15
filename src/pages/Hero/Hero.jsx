@@ -2,8 +2,8 @@ import "./Hero.css";
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 
-const photo = "/Portfolio-website/OldPhoto.png";
-const photoHover = "/Portfolio-website/PhotoHover2.png";
+const photo = "/OldPhoto.png";
+const photoHover = "/PhotoHover2.png";
 
 export default function Hero() {
 
