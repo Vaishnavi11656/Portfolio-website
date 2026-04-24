@@ -27,7 +27,7 @@ function Contact() {
       } else {
         setStatus("ERROR");
       }
-    } catch (error) {
+    } catch {
       setStatus("ERROR");
     }
   };

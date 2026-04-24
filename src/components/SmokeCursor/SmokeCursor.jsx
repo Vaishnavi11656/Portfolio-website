@@ -1,5 +1,40 @@
 import { useEffect, useRef } from "react";
 
+class Particle {
+  constructor(x, y, ctx) {
+    this.ctx = ctx;
+    this.x = x;
+    this.y = y;
+    this.size = Math.random() * 30 + 20; // Varied sizes
+    this.angle = Math.random() * Math.PI * 2;
+    this.velocity = Math.random() * 0.5 + 0.2;
+    this.speedX = Math.cos(this.angle) * this.velocity;
+    this.speedY = Math.random() * -1 - 0.5; // Natural rise
+    this.color = "rgba(230, 230, 240,"; // Ethereal off-white
+    this.opacity = 0.25;
+    this.life = 1;
+    this.decay = Math.random() * 0.008 + 0.004;
+    this.turbulence = Math.random() * 0.05 - 0.025;
+  }
+
+  update() {
+    this.angle += this.turbulence; // Swirl effect
+    this.speedX += Math.cos(this.angle) * 0.02;
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.size += 0.8;
+    this.opacity -= this.decay;
+    this.life -= this.decay;
+  }
+
+  draw() {
+    this.ctx.beginPath();
+    this.ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    this.ctx.fillStyle = this.color + this.opacity + ")";
+    this.ctx.fill();
+  }
+}
+
 export default function SmokeCursor() {
   const canvasRef = useRef(null);
 
@@ -27,48 +62,13 @@ export default function SmokeCursor() {
     window.addEventListener("mousemove", handleMouseMove);
     resize();
 
-    class Particle {
-      constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.size = Math.random() * 30 + 20; // Varied sizes
-        this.angle = Math.random() * Math.PI * 2;
-        this.velocity = Math.random() * 0.5 + 0.2;
-        this.speedX = Math.cos(this.angle) * this.velocity;
-        this.speedY = Math.random() * -1 - 0.5; // Natural rise
-        this.color = "rgba(230, 230, 240,"; // Ethereal off-white
-        this.opacity = 0.25;
-        this.life = 1;
-        this.decay = Math.random() * 0.008 + 0.004;
-        this.turbulence = Math.random() * 0.05 - 0.025;
-      }
-
-      update() {
-        this.angle += this.turbulence; // Swirl effect
-        this.speedX += Math.cos(this.angle) * 0.02;
-        this.x += this.speedX;
-        this.y += this.speedY;
-        this.size += 0.8; 
-        this.opacity -= this.decay;
-        this.life -= this.decay;
-      }
-
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.color + this.opacity + ")";
-        ctx.fill();
-      }
-    }
-
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       if (mouse.moved) {
         // Only spawn when moving
         for (let i = 0; i < 2; i++) {
-          particles.push(new Particle(mouse.x, mouse.y));
+          particles.push(new Particle(mouse.x, mouse.y, ctx));
         }
         mouse.moved = false;
       }
